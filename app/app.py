@@ -67,7 +67,8 @@ def ping():
         abort(400)
     # Liste d'arguments, pas de shell
     out = subprocess.run(["ping", "-c", "1", ip], capture_output=True, text=True, timeout=5)  # nosec B603
-    return "<pre>" + out.stdout + "</pre>"
+    # La sortie passe par le template : Jinja2 l'echappe (pas de HTML construit a la main)
+    return render_template_string("<pre>{{ sortie }}</pre>", sortie=out.stdout)
 
 
 @app.route("/import", methods=["POST"])
